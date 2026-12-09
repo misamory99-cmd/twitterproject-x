@@ -4,23 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Project X Twitter</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#000; --card:#16181c; --card2:#1e2024; --border:#2f3336;
   --text:#e7e9ea; --text2:#71767b; --accent:#1d9bf0;
-  --accent-h:#1a8cd8; --danger:#f4212e; --success:#00ba7c;
-  --like:#f91880;
+  --accent-h:#1a8cd8; --danger:#f4212e; --success:#00ba7c; --like:#f91880;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;height:100%;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea{font-family:inherit;font-size:15px}
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-thumb{background:#2f3336;border-radius:4px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#2f3336;border-radius:4px}
 a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
 .hidden{display:none !important}
-
 #auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 20%, rgba(29,155,240,.15), transparent 40%),radial-gradient(circle at 80% 80%, rgba(29,155,240,.08), transparent 40%);padding:20px}
 .auth-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .auth-logo{font-size:36px;font-weight:800;text-align:center;margin-bottom:8px}
@@ -41,7 +38,6 @@ a:hover{text-decoration:underline}
 .btn-block{width:100%}
 .btn-sm{padding:8px 14px;font-size:14px}
 .error-msg{color:var(--danger);font-size:14px;margin-top:10px;min-height:20px}
-
 #app{display:grid;grid-template-columns:260px 1fr 340px;min-height:100vh;max-width:1400px;margin:0 auto}
 .sidebar{padding:12px;border-right:1px solid var(--border);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
 .sidebar-logo{font-size:24px;font-weight:800;padding:14px 16px;margin-bottom:10px}
@@ -54,13 +50,11 @@ a:hover{text-decoration:underline}
 .nav-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;margin-left:auto;min-width:20px;text-align:center}
 .sidebar-user{display:flex;align-items:center;gap:10px;padding:10px;border-radius:999px;cursor:pointer;transition:.2s;margin-top:8px}
 .sidebar-user:hover{background:var(--card2)}
-
 .main{border-right:1px solid var(--border);min-height:100vh}
 .main-header{position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 20px;z-index:10;display:flex;align-items:center;gap:14px}
 .main-header h2{font-size:20px;font-weight:800}
 .back-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
 .back-btn:hover{background:var(--card2)}
-
 .composer{padding:16px 20px;border-bottom:8px solid var(--card2);display:flex;gap:12px}
 .composer-main{flex:1;min-width:0}
 .composer textarea{width:100%;background:transparent;border:none;color:var(--text);font-size:19px;resize:none;outline:none;min-height:50px;padding:8px 0}
@@ -71,7 +65,6 @@ a:hover{text-decoration:underline}
 .preview-media img,.preview-media video{max-height:150px;border-radius:12px;border:1px solid var(--border);object-fit:cover}
 .preview-wrap{position:relative}
 .preview-remove{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;width:24px;height:24px;border-radius:50%;font-size:14px;display:flex;align-items:center;justify-content:center}
-
 .post{padding:14px 20px;border-bottom:1px solid var(--border);transition:.2s;cursor:pointer}
 .post:hover{background:rgba(255,255,255,.02)}
 .post-header{display:flex;gap:12px}
@@ -100,7 +93,6 @@ a:hover{text-decoration:underline}
 .action-btn svg{width:18px;height:18px}
 .repost-label{color:var(--text2);font-size:13px;padding:2px 20px 0 60px;display:flex;align-items:center;gap:6px;margin-top:8px}
 .repost-label svg{width:14px;height:14px}
-
 .right-sidebar{padding:12px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .search-box{position:relative;margin-bottom:16px}
 .search-box input{width:100%;background:var(--card2);border:1px solid transparent;border-radius:999px;padding:11px 16px 11px 44px;color:var(--text);outline:none;font-size:15px}
@@ -117,7 +109,6 @@ a:hover{text-decoration:underline}
 .suggest-info{flex:1;min-width:0}
 .suggest-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .suggest-handle{font-size:13px;color:var(--text2)}
-
 .profile-header{padding:0 20px}
 .profile-banner{height:180px;margin:0 -20px;background:linear-gradient(135deg,#1d9bf0,#0d5a8f);position:relative}
 .profile-banner .avatar.lg{position:absolute;bottom:-60px;left:20px}
@@ -129,7 +120,6 @@ a:hover{text-decoration:underline}
 .profile-stats b{color:var(--text)}
 .profile-meta{color:var(--text2);font-size:14px;margin-top:8px}
 .profile-actions{margin-top:14px;display:flex;gap:8px}
-
 .convo{display:flex;gap:12px;padding:14px 20px;cursor:pointer;transition:.2s;border-bottom:1px solid var(--border)}
 .convo:hover{background:var(--card2)}
 .convo-info{flex:1;min-width:0}
@@ -142,27 +132,22 @@ a:hover{text-decoration:underline}
 .chat-time{font-size:11px;opacity:.65;margin-top:3px}
 .chat-input-row{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:8px}
 .chat-input-row input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:11px 16px;color:var(--text);outline:none}
-
 .notification{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);transition:.2s;cursor:pointer}
 .notification:hover{background:var(--card2)}
 .notification.unread{background:rgba(29,155,240,.06);border-left:3px solid var(--accent)}
-
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal-content{background:var(--card);border:1px solid var(--border);border-radius:18px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto}
 .modal-header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:14px;z-index:2}
 .modal-header h3{font-size:18px;font-weight:800}
 .close-btn{margin-left:auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .close-btn:hover{background:var(--card2)}
-
 #toast-container{position:fixed;top:20px;right:20px;z-index:200;display:flex;flex-direction:column;gap:8px}
 .toast{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:320px}
 .toast.error{border-color:var(--danger);color:var(--danger)}
 .toast.success{border-color:var(--success);color:var(--success)}
-
 .empty{padding:40px 20px;text-align:center;color:var(--text2)}
 .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-
 .admin-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px 20px}
 .stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
 .stat-value{font-size:26px;font-weight:800;color:var(--accent)}
@@ -173,28 +158,8 @@ a:hover{text-decoration:underline}
 .admin-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .admin-row .info{flex:1;min-width:180px}
 .admin-row .actions{display:flex;gap:6px;flex-wrap:wrap}
-
-@media(max-width:1100px){
-  #app{grid-template-columns:80px 1fr}
-  .right-sidebar{display:none}
-  .nav-item span.label{display:none}
-  .nav-item{justify-content:center;padding:12px}
-  .sidebar-logo{text-align:center;padding:14px 0;font-size:20px}
-  .sidebar-user{padding:8px;justify-content:center}
-  .sidebar-user .user-info{display:none}
-}
-@media(max-width:700px){
-  #app{grid-template-columns:1fr;padding-bottom:64px}
-  .sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;height:64px;flex-direction:row;background:var(--bg);border-top:1px solid var(--border);border-right:none;padding:0;z-index:50;justify-content:space-around;align-items:center}
-  .sidebar-logo,.sidebar-user,.sidebar .btn-primary{display:none}
-  .nav{display:flex;width:100%;justify-content:space-around}
-  .nav-item{padding:10px;font-size:0;margin:0}
-  .nav-item svg{width:24px;height:24px}
-  .nav-badge{position:absolute;top:4px;right:4px;font-size:9px;padding:1px 5px}
-  .main{border-right:none;min-height:calc(100vh - 64px)}
-  .composer,.post{padding:12px 16px}
-  .composer textarea{font-size:17px}
-}
+@media(max-width:1100px){#app{grid-template-columns:80px 1fr}.right-sidebar{display:none}.nav-item span.label{display:none}.nav-item{justify-content:center;padding:12px}.sidebar-logo{text-align:center;padding:14px 0;font-size:20px}.sidebar-user{padding:8px;justify-content:center}.sidebar-user .user-info{display:none}}
+@media(max-width:700px){#app{grid-template-columns:1fr;padding-bottom:64px}.sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;height:64px;flex-direction:row;background:var(--bg);border-top:1px solid var(--border);border-right:none;padding:0;z-index:50;justify-content:space-around;align-items:center}.sidebar-logo,.sidebar-user,.sidebar .btn-primary{display:none}.nav{display:flex;width:100%;justify-content:space-around}.nav-item{padding:10px;font-size:0;margin:0}.nav-item svg{width:24px;height:24px}.nav-badge{position:absolute;top:4px;right:4px;font-size:9px;padding:1px 5px}.main{border-right:none;min-height:calc(100vh - 64px)}.composer,.post{padding:12px 16px}.composer textarea{font-size:17px}}
 </style>
 </head>
 <body>
@@ -202,19 +167,18 @@ a:hover{text-decoration:underline}
 <div id="auth-screen">
   <div class="auth-box">
     <div class="auth-logo">Project <span>X</span></div>
-    <div class="auth-sub">Moderní sociální síť v reálném čase</div>
+    <div class="auth-sub">Moderní sociální síť</div>
     <div class="tabs">
       <button class="tab active" data-tab="login">Přihlásit</button>
       <button class="tab" data-tab="register">Registrovat</button>
     </div>
-    <form id="login-form" class="auth-form">
+    <form id="login-form">
       <div class="form-group"><label>E-mail</label><input class="input" name="email" type="email" required /></div>
       <div class="form-group"><label>Heslo</label><input class="input" name="password" type="password" required /></div>
       <button class="btn btn-primary btn-block" type="submit">Přihlásit se</button>
       <div class="error-msg" id="login-error"></div>
-      <div style="text-align:center;margin-top:14px;font-size:13px"><a href="#" onclick="showForgot(event)">Zapomenuté heslo?</a></div>
     </form>
-    <form id="register-form" class="auth-form hidden">
+    <form id="register-form" class="hidden">
       <div class="form-group"><label>Uživatelské jméno</label><input class="input" name="username" required minlength="3" maxlength="20" /></div>
       <div class="form-group"><label>E-mail</label><input class="input" name="email" type="email" required /></div>
       <div class="form-group"><label>Heslo (min. 6 znaků)</label><input class="input" name="password" type="password" required minlength="6" /></div>
@@ -253,13 +217,27 @@ a:hover{text-decoration:underline}
 
 <script>
 // ============================================================
+// ⚙️ KONFIGURACE – NAHRAĎ SVÝMI HODNOTAMI ZE SUPABASE
+// ============================================================
+const SUPA_URL = 'https://TVUJ-PROJEKT.supabase.co';
+const SUPA_ANON = 'TVUJ-ANON-KEY';
+
+const sb = supabase.createClient(SUPA_URL, SUPA_ANON, {
+  auth: { persistSession: true, autoRefreshToken: true }
+});
+
+// ============================================================
 // STATE
 // ============================================================
-let ME = null;
-let es = null;
+let ME = null;           // profile row
+let AUTH_USER = null;    // auth.users row
 let currentView = 'home';
 let currentChatUserId = null;
-let pendingFiles = []; // File objects v composeru
+let pendingFiles = [];
+let realtimeChannels = [];
+let cachedUsers = {};
+let unreadNotifs = 0;
+let unreadMsgs = 0;
 
 const I = {
   home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>`,
@@ -286,38 +264,87 @@ function esc(s){if(s==null)return'';return String(s).replace(/[&<>"']/g,c=>({'&'
 function initials(n){return n?n.slice(0,2).toUpperCase():'?';}
 function avatarHTML(u,cls=''){const c='avatar '+cls;if(u&&u.avatar)return`<div class="${c}"><img src="${esc(u.avatar)}" alt=""></div>`;const n=(u&&(u.display_name||u.username))||'?';return`<div class="${c}">${esc(initials(n))}</div>`;}
 function timeAgo(iso){if(!iso)return'';const d=new Date(iso);const s=Math.floor((Date.now()-d.getTime())/1000);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';if(s<604800)return Math.floor(s/86400)+'d';return d.toLocaleDateString('cs-CZ');}
-function fmtDate(iso){if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('cs-CZ');}
+function fmtDate(iso){if(!iso)return'';return new Date(iso).toLocaleDateString('cs-CZ');}
 function toast(msg,type=''){const el=document.createElement('div');el.className='toast '+type;el.textContent=msg;document.getElementById('toast-container').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300);},3000);}
-async function api(path,options={}){const res=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...options,body:options.body&&typeof options.body!=='string'?JSON.stringify(options.body):options.body});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Chyba serveru');return data;}
 function renderTextWithLinks(t){return esc(t).replace(/(#[\p{L}\p{N}_]+)/gu,'<span class="hashtag" onclick="event.stopPropagation();searchHashtag(\'$1\')">$1</span>').replace(/(@[a-zA-Z0-9_]+)/g,'<span class="mention">$1</span>');}
-function fileToDataUrl(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
 
 // ============================================================
 // AUTH
 // ============================================================
 document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');const isLogin=t.dataset.tab==='login';document.getElementById('login-form').classList.toggle('hidden',!isLogin);document.getElementById('register-form').classList.toggle('hidden',isLogin);};});
-document.getElementById('login-form').onsubmit=async(e)=>{e.preventDefault();const fd=new FormData(e.target);const errEl=document.getElementById('login-error');errEl.textContent='';try{await api('/login',{method:'POST',body:{email:fd.get('email'),password:fd.get('password')}});await initApp();}catch(err){errEl.textContent=err.message;}};
-document.getElementById('register-form').onsubmit=async(e)=>{e.preventDefault();const fd=new FormData(e.target);const errEl=document.getElementById('register-error');errEl.textContent='';try{await api('/register',{method:'POST',body:{username:fd.get('username'),email:fd.get('email'),password:fd.get('password')}});await initApp();}catch(err){errEl.textContent=err.message;}};
-window.showForgot=async(e)=>{e.preventDefault();const email=prompt('Zadej svůj e-mail:');if(!email)return;try{const r=await api('/forgot-password',{method:'POST',body:{email}});if(r.token){const np=prompt('Nové heslo (min. 6):');if(!np)return;await api('/reset-password',{method:'POST',body:{token:r.token,password:np}});toast('Heslo změněno. Přihlas se.','success');}else toast(r.message||'Hotovo','success');}catch(err){toast(err.message,'error');}};
-async function logout(){await api('/logout',{method:'POST'});location.reload();}
+
+document.getElementById('login-form').onsubmit=async(e)=>{
+  e.preventDefault();
+  const fd=new FormData(e.target);
+  const errEl=document.getElementById('login-error');errEl.textContent='';
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email:fd.get('email'),password:fd.get('password')});
+    if(error)throw error;
+    await loadApp();
+  }catch(err){errEl.textContent=err.message||'Přihlášení selhalo';}
+};
+
+document.getElementById('register-form').onsubmit=async(e)=>{
+  e.preventDefault();
+  const fd=new FormData(e.target);
+  const errEl=document.getElementById('register-error');errEl.textContent='';
+  const username=String(fd.get('username')).trim();
+  const email=String(fd.get('email')).trim().toLowerCase();
+  const password=fd.get('password');
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){errEl.textContent='Uživatelské jméno: 3–20 znaků (písmena, čísla, _)';return;}
+  try{
+    // zkontroluj obsazenost
+    const {data:existing}=await sb.from('profiles').select('username').or(`username.eq.${username},email.eq.${email}`).maybeSingle();
+    if(existing){errEl.textContent='Uživatelské jméno nebo e-mail je obsazený';return;}
+
+    const {data:signData,error:signErr}=await sb.auth.signUp({email,password});
+    if(signErr)throw signErr;
+    if(!signData.user){errEl.textContent='Registrace selhala. Zkontroluj potvrzení e-mailu v Supabase.';return;}
+
+    const {error:profErr}=await sb.from('profiles').insert({
+      id:signData.user.id,
+      username,
+      email,
+      display_name:username
+    });
+    if(profErr)throw profErr;
+
+    await loadApp();
+  }catch(err){errEl.textContent=err.message||'Registrace selhala';}
+};
+
+async function logout(){
+  await sb.auth.signOut();
+  location.reload();
+}
 
 // ============================================================
-// INIT
+// INIT APP
 // ============================================================
-async function initApp(){
-  try{
-    const r=await api('/me');
-    if(!r.user){document.getElementById('auth-screen').classList.remove('hidden');return;}
-    ME=r.user;
-    document.getElementById('auth-screen').classList.add('hidden');
-    document.getElementById('app').classList.remove('hidden');
-    buildNav();
-    updateSidebarUser();
-    initSSE();
-    showView('home');
-    loadRightSidebar();
-  }catch(e){console.error(e);document.getElementById('auth-screen').classList.remove('hidden');}
+async function loadApp(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){document.getElementById('auth-screen').classList.remove('hidden');document.getElementById('app').classList.add('hidden');return;}
+  AUTH_USER=user;
+  const {data:profile,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(!profile){
+    // fallback – pokud profil neexistuje, vytvoř ho
+    const username='user_'+user.id.slice(0,8);
+    const {data:newP,error:newErr}=await sb.from('profiles').insert({id:user.id,username,email:user.email,display_name:username}).select().single();
+    if(newErr){toast('Chybí profil: '+newErr.message,'error');return;}
+    ME=newP;
+  } else {
+    if(profile.is_blocked){toast('Účet je blokován','error');await sb.auth.signOut();return;}
+    ME=profile;
+  }
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  buildNav();
+  updateSidebarUser();
+  initRealtime();
+  showView('home');
+  loadRightSidebar();
 }
+
 function updateSidebarUser(){
   const el=document.getElementById('sidebar-avatar');
   if(ME.avatar)el.innerHTML=`<img src="${esc(ME.avatar)}">`;
@@ -325,14 +352,13 @@ function updateSidebarUser(){
   document.getElementById('sidebar-name').textContent=ME.display_name||ME.username;
   document.getElementById('sidebar-handle').textContent='@'+ME.username;
 }
+
 function buildNav(){
   const items=[
-    ['home','Domů',I.home],
-    ['explore','Prozkoumat',I.explore],
+    ['home','Domů',I.home],['explore','Prozkoumat',I.explore],
     ['notifications','Oznámení',I.bell,'notif-badge'],
     ['messages','Zprávy',I.mail,'msg-badge'],
-    ['bookmarks','Záložky',I.bookmark],
-    ['profile','Profil',I.user],
+    ['bookmarks','Záložky',I.bookmark],['profile','Profil',I.user],
     ['settings','Nastavení',I.settings],
   ];
   let html=items.map(([k,l,ic,b])=>`<div class="nav-item" data-view="${k}" onclick="showView('${k}')">${ic}<span class="label">${l}</span>${b?`<span class="nav-badge hidden" id="${b}">0</span>`:''}</div>`).join('');
@@ -341,18 +367,74 @@ function buildNav(){
 }
 
 // ============================================================
-// SSE
+// REALTIME
 // ============================================================
-function initSSE(){
-  if(es)es.close();
-  es=new EventSource('/api/events');
-  es.addEventListener('post',e=>{const p=JSON.parse(e.data);if(currentView==='home'||currentView==='explore')prependPost(p);});
-  es.addEventListener('post_deleted',e=>{const {id}=JSON.parse(e.data);document.querySelectorAll(`[data-post-id="${id}"]`).forEach(el=>el.remove());});
-  es.addEventListener('post_like',e=>{const {id,likes_count,liked_by,liked}=JSON.parse(e.data);document.querySelectorAll(`[data-post-id="${id}"] .like-btn`).forEach(btn=>{btn.querySelector('.count').textContent=likes_count||'';if(liked_by===ME.id)btn.classList.toggle('liked',liked);});});
-  es.addEventListener('comment',e=>{const {postId,comment}=JSON.parse(e.data);const c=document.getElementById('comments-list-'+postId);if(c){const empty=c.querySelector('.empty');if(empty)empty.remove();c.insertAdjacentHTML('beforeend',commentHTML(comment));}});
-  es.addEventListener('notification',e=>{const badge=document.getElementById('notif-badge');if(badge){badge.textContent=parseInt(badge.textContent||'0')+1;badge.classList.remove('hidden');}if(currentView==='notifications')showView('notifications');});
-  es.addEventListener('message',e=>{const m=JSON.parse(e.data);if(currentView==='messages'&&currentChatUserId===(m.from_me?m.receiverId:m.senderId))appendChatMessage(m);else if(!m.from_me){const b=document.getElementById('msg-badge');if(b){b.textContent=parseInt(b.textContent||'0')+1;b.classList.remove('hidden');}}});
-  es.addEventListener('user_updated',e=>{const u=JSON.parse(e.data);if(u.id===ME.id){ME.display_name=u.display_name;ME.avatar=u.avatar;updateSidebarUser();}});
+function initRealtime(){
+  realtimeChannels.forEach(c=>sb.removeChannel(c));
+  realtimeChannels=[];
+
+  // Posts (new/deleted)
+  const pc=sb.channel('rt-posts')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},async payload=>{
+      if(currentView!=='home'&&currentView!=='explore')return;
+      const {data:enriched}=await sb.rpc('get_post',{p_id:payload.new.id,viewer_id:ME.id});
+      if(enriched)prependPost(enriched);
+    })
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'posts'},payload=>{
+      document.querySelectorAll(`[data-post-id="${payload.old.id}"]`).forEach(el=>el.remove());
+    })
+    .subscribe();
+  realtimeChannels.push(pc);
+
+  // Likes
+  const lc=sb.channel('rt-likes')
+    .on('postgres_changes',{event:'*',schema:'public',table:'likes'},async payload=>{
+      const postId=payload.new?.post_id||payload.old?.post_id;
+      if(!postId)return;
+      const {count}=await sb.from('likes').select('*',{count:'exact',head:true}).eq('post_id',postId);
+      document.querySelectorAll(`[data-post-id="${postId}"] .like-btn`).forEach(btn=>{
+        btn.querySelector('.count').textContent=count||'';
+        if(payload.eventType==='INSERT'&&payload.new.user_id===ME.id)btn.classList.add('liked');
+        if(payload.eventType==='DELETE'&&payload.old.user_id===ME.id)btn.classList.remove('liked');
+      });
+    }).subscribe();
+  realtimeChannels.push(lc);
+
+  // Comments
+  const cc=sb.channel('rt-comments')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},async payload=>{
+      const c=payload.new;
+      const {data:prof}=await sb.from('profiles').select('username,display_name,avatar').eq('id',c.user_id).single();
+      const list=document.getElementById('comments-list-'+c.post_id);
+      if(list){
+        const empty=list.querySelector('.empty');if(empty)empty.remove();
+        list.insertAdjacentHTML('beforeend',commentHTML({...c,createdAt:c.created_at,...prof}));
+      }
+    }).subscribe();
+  realtimeChannels.push(cc);
+
+  // Messages
+  const mc=sb.channel('rt-messages')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`receiver_id=eq.${ME.id}`},msg=>{
+      const m=msg.new;
+      if(currentView==='messages'&&currentChatUserId===m.sender_id)appendChatMessage({...m,createdAt:m.created_at});
+      else{unreadMsgs++;const b=document.getElementById('msg-badge');if(b){b.textContent=unreadMsgs;b.classList.remove('hidden');}}
+    }).subscribe();
+  realtimeChannels.push(mc);
+
+  // Notifications
+  const nc=sb.channel('rt-notifs')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${ME.id}`},n=>{
+      unreadNotifs++;
+      const b=document.getElementById('notif-badge');if(b){b.textContent=unreadNotifs;b.classList.remove('hidden');}
+      if(currentView==='notifications')showView('notifications');
+    }).subscribe();
+  realtimeChannels.push(nc);
+
+  // Load initial unread
+  sb.from('notifications').select('id',{count:'exact',head:true}).eq('user_id',ME.id).eq('read',false).then(({count})=>{
+    unreadNotifs=count||0;const b=document.getElementById('notif-badge');if(b&&unreadNotifs>0){b.textContent=unreadNotifs;b.classList.remove('hidden');}
+  });
 }
 
 // ============================================================
@@ -397,8 +479,10 @@ async function renderHome(main){
     </div>
     <div id="feed"></div>`;
   try{
-    const {posts}=await api('/posts');
+    const {data,error}=await sb.rpc('get_feed',{viewer_id:ME.id,lim:100,uname:null});
+    if(error)throw error;
     const feed=document.getElementById('feed');
+    const posts=data||[];
     feed.innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">Zatím žádné příspěvky. Napiš první!</div>';
   }catch(e){document.getElementById('feed').innerHTML='<div class="empty">Chyba: '+esc(e.message)+'</div>';}
 }
@@ -406,7 +490,7 @@ function updateCharCount(){const ta=document.getElementById('composer-text');con
 async function handleComposerFiles(input){
   const files=Array.from(input.files);if(!files.length)return;
   for(const f of files){
-    if(f.size>10*1024*1024){toast('Soubor je příliš velký (max 10 MB)','error');continue;}
+    if(f.size>10*1024*1024){toast('Max 10 MB','error');continue;}
     pendingFiles.push(f);
     const url=URL.createObjectURL(f);
     const isVideo=f.type.startsWith('video');
@@ -417,14 +501,22 @@ async function handleComposerFiles(input){
   input.value='';
 }
 window.removePendingFile=(idx,btn)=>{pendingFiles.splice(idx,1);btn.parentElement.remove();};
+
 async function submitPost(){
   const ta=document.getElementById('composer-text');
   const content=ta.value.trim();
-  if(!content&&pendingFiles.length===0)return toast('Napiš něco nebo přidej médium','error');
-  const media=[];
-  for(const f of pendingFiles)media.push(await fileToDataUrl(f));
+  if(!content&&pendingFiles.length===0)return toast('Napiš něco','error');
   try{
-    await api('/posts',{method:'POST',body:{content,media}});
+    const media=[];
+    for(const f of pendingFiles){
+      const path=`${ME.id}/${Date.now()}_${Math.random().toString(36).slice(2)}_${f.name}`;
+      const {error:upErr}=await sb.storage.from('media').upload(path,f);
+      if(upErr)throw upErr;
+      const {data:{publicUrl}}=sb.storage.from('media').getPublicUrl(path);
+      media.push(publicUrl);
+    }
+    const {error}=await sb.from('posts').insert({user_id:ME.id,content,media});
+    if(error)throw error;
     ta.value='';pendingFiles=[];
     document.getElementById('composer-preview').innerHTML='';
     updateCharCount();
@@ -434,6 +526,7 @@ async function submitPost(){
 function prependPost(p){
   const feed=document.getElementById('feed');if(!feed)return;
   const empty=feed.querySelector('.empty');if(empty)empty.remove();
+  if(document.querySelector(`[data-post-id="${p.id}"]`))return;
   feed.insertAdjacentHTML('afterbegin',postHTML(p));
 }
 
@@ -457,7 +550,7 @@ function postInnerHTML(post,showHeader=true){
       ${post.content?`<div class="post-content">${renderTextWithLinks(post.content)}</div>`:''}
       ${renderMedia(post.media)}
       <div class="post-actions">
-        <button class="action-btn comment-btn" onclick="event.stopPropagation();openPost(${post.id})">${I.comment}<span class="count">${post.comments_count||''}</span></button>
+        <button class="action-btn" onclick="event.stopPropagation();openPost(${post.id})">${I.comment}<span class="count">${post.comments_count||''}</span></button>
         <button class="action-btn ${post.reposted?'reposted':''}" onclick="event.stopPropagation();doRepost(${post.id})">${I.repost}<span class="count">${post.reposts_count||''}</span></button>
         <button class="action-btn like-btn ${post.liked?'liked':''}" onclick="event.stopPropagation();doLike(${post.id},this)">${I.heart}<span class="count">${post.likes_count||''}</span></button>
         <button class="action-btn ${post.bookmarked?'bookmarked':''}" onclick="event.stopPropagation();doBookmark(${post.id},this)">${I.bookmark}</button>
@@ -469,15 +562,47 @@ function postInnerHTML(post,showHeader=true){
 function renderMedia(media){
   if(!media||!media.length)return'';
   const cls=media.length===1?'one':media.length===2?'two':'';
-  return `<div class="post-media ${cls}">${media.map(url=>/\.(mp4|webm|mov|avi)$/i.test(url)?`<video src="${esc(url)}" controls onclick="event.stopPropagation()"></video>`:`<img src="${esc(url)}" loading="lazy">`).join('')}</div>`;
+  return `<div class="post-media ${cls}">${media.map(url=>/\.(mp4|webm|mov|avi)(\?|$)/i.test(url)?`<video src="${esc(url)}" controls onclick="event.stopPropagation()"></video>`:`<img src="${esc(url)}" loading="lazy">`).join('')}</div>`;
 }
 
 // ============================================================
 // POST ACTIONS
 // ============================================================
-async function doLike(postId,btn){try{const r=await api(`/posts/${postId}/like`,{method:'POST'});btn.classList.toggle('liked',r.liked);btn.querySelector('.count').textContent=r.likes_count||'';}catch(e){toast(e.message,'error');}}
-async function doBookmark(postId,btn){try{const r=await api(`/posts/${postId}/bookmark`,{method:'POST'});btn.classList.toggle('bookmarked',r.bookmarked);toast(r.bookmarked?'Přidáno do záložek':'Odebráno');}catch(e){toast(e.message,'error');}}
-async function doRepost(postId){try{const r=await api(`/posts/${postId}/repost`,{method:'POST'});toast(r.reposted?'Repostnuto':'Repost odebrán');}catch(e){toast(e.message,'error');}}
+async function doLike(postId,btn){
+  try{
+    const {data:existing}=await sb.from('likes').select('*').eq('user_id',ME.id).eq('post_id',postId).maybeSingle();
+    if(existing){await sb.from('likes').delete().eq('user_id',ME.id).eq('post_id',postId);}
+    else{
+      await sb.from('likes').insert({user_id:ME.id,post_id:postId});
+      const {data:p}=await sb.from('posts').select('user_id').eq('id',postId).single();
+      if(p&&p.user_id!==ME.id)await sb.from('notifications').insert({user_id:p.user_id,actor_id:ME.id,type:'like',post_id:postId});
+    }
+    const {count}=await sb.from('likes').select('*',{count:'exact',head:true}).eq('post_id',postId);
+    btn.classList.toggle('liked',!existing);
+    btn.querySelector('.count').textContent=count||'';
+  }catch(e){toast(e.message,'error');}
+}
+async function doBookmark(postId,btn){
+  try{
+    const {data:existing}=await sb.from('bookmarks').select('*').eq('user_id',ME.id).eq('post_id',postId).maybeSingle();
+    if(existing)await sb.from('bookmarks').delete().eq('user_id',ME.id).eq('post_id',postId);
+    else await sb.from('bookmarks').insert({user_id:ME.id,post_id:postId});
+    btn.classList.toggle('bookmarked',!existing);
+    toast(!existing?'Přidáno do záložek':'Odebráno');
+  }catch(e){toast(e.message,'error');}
+}
+async function doRepost(postId){
+  try{
+    const {data:existing}=await sb.from('posts').select('id').eq('user_id',ME.id).eq('parent_id',postId).eq('type','repost').maybeSingle();
+    if(existing){await sb.from('posts').delete().eq('id',existing.id);toast('Repost odebrán');}
+    else{
+      await sb.from('posts').insert({user_id:ME.id,content:'',parent_id:postId,type:'repost'});
+      const {data:p}=await sb.from('posts').select('user_id').eq('id',postId).single();
+      if(p&&p.user_id!==ME.id)await sb.from('notifications').insert({user_id:p.user_id,actor_id:ME.id,type:'repost',post_id:postId});
+      toast('Repostnuto');
+    }
+  }catch(e){toast(e.message,'error');}
+}
 function sharePost(postId){const url=location.origin+'/#post-'+postId;navigator.clipboard.writeText(url).then(()=>toast('Odkaz zkopírován','success')).catch(()=>prompt('Zkopíruj:',url));}
 window.searchHashtag=(tag)=>{document.getElementById('search-input').value=tag;showView('explore',tag);};
 
@@ -486,7 +611,10 @@ window.searchHashtag=(tag)=>{document.getElementById('search-input').value=tag;s
 // ============================================================
 async function openPost(postId){
   try{
-    const [{post},{comments}]=await Promise.all([api('/posts/'+postId),api(`/posts/${postId}/comments`)]);
+    const {data:post,error:e1}=await sb.rpc('get_post',{p_id:postId,viewer_id:ME.id});
+    if(e1)throw e1;
+    if(!post)return toast('Příspěvek neexistuje','error');
+    const {data:comments}=await sb.from('comments').select('*,profiles(username,display_name,avatar)').eq('post_id',postId).order('created_at',{ascending:true});
     const modal=document.getElementById('modal');
     modal.innerHTML=`
       <div class="modal-content">
@@ -500,7 +628,7 @@ async function openPost(postId){
           </div>
         </div>
         <div id="comments-list-${post.id}">
-          ${comments.length?comments.map(commentHTML).join(''):'<div class="empty">Zatím žádné komentáře</div>'}
+          ${(comments||[]).length?comments.map(c=>commentHTML({...c,username:c.profiles?.username,display_name:c.profiles?.display_name,avatar:c.profiles?.avatar,createdAt:c.created_at})).join(''):'<div class="empty">Zatím žádné komentáře</div>'}
         </div>
       </div>`;
     modal.classList.remove('hidden');
@@ -511,13 +639,21 @@ function commentHTML(c){
     <div class="post-header">
       ${avatarHTML({avatar:c.avatar,display_name:c.display_name,username:c.username})}
       <div class="post-body">
-        <div class="post-meta"><span class="name">${esc(c.display_name||c.username)}</span><span class="handle">@${esc(c.username)}</span><span class="time">· ${timeAgo(c.createdAt)}</span></div>
+        <div class="post-meta"><span class="name">${esc(c.display_name||c.username)}</span><span class="handle">@${esc(c.username)}</span><span class="time">· ${timeAgo(c.createdAt||c.created_at)}</span></div>
         <div class="post-content">${renderTextWithLinks(c.content)}</div>
       </div>
     </div>
   </div>`;
 }
-async function addComment(postId){const input=document.getElementById('new-comment');const content=input.value.trim();if(!content)return;try{await api(`/posts/${postId}/comments`,{method:'POST',body:{content}});input.value='';}catch(e){toast(e.message,'error');}}
+async function addComment(postId){
+  const input=document.getElementById('new-comment');const content=input.value.trim();if(!content)return;
+  try{
+    await sb.from('comments').insert({user_id:ME.id,post_id:postId,content});
+    const {data:p}=await sb.from('posts').select('user_id').eq('id',postId).single();
+    if(p&&p.user_id!==ME.id)await sb.from('notifications').insert({user_id:p.user_id,actor_id:ME.id,type:'comment',post_id:postId});
+    input.value='';
+  }catch(e){toast(e.message,'error');}
+}
 function closeModal(){document.getElementById('modal').classList.add('hidden');document.getElementById('modal').innerHTML='';}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 
@@ -534,17 +670,22 @@ async function renderExplore(main,initialQuery){
 }
 async function doSearch(q){
   const results=document.getElementById('explore-results');
-  if(!q.trim()){results.innerHTML='<div class="empty">Začni psát pro vyhledávání.</div>';return;}
+  if(!q.trim()){results.innerHTML='<div class="empty">Začni psát.</div>';return;}
   try{
-    const {users,posts}=await api('/search?q='+encodeURIComponent(q));
+    const lq=q.toLowerCase();
+    const [{data:users},{data:posts}]=await Promise.all([
+      sb.from('profiles').select('id,username,display_name,avatar').or(`username.ilike.%${lq}%,display_name.ilike.%${lq}%`).limit(20),
+      sb.from('posts').select('id').ilike('content',`%${lq}%`).neq('type','reply').order('created_at',{ascending:false}).limit(30)
+    ]);
     let html='';
-    if(users.length){
+    if(users&&users.length){
       html+=`<div style="padding:12px 20px;font-weight:700;border-bottom:1px solid var(--border)">Uživatelé</div>`;
       html+=users.map(u=>`<div class="convo" onclick="showView('profile','${esc(u.username)}')">${avatarHTML(u)}<div class="convo-info"><div style="font-weight:700">${esc(u.display_name||u.username)}</div><div style="color:var(--text2);font-size:14px">@${esc(u.username)}</div></div></div>`).join('');
     }
-    if(posts.length){
+    if(posts&&posts.length){
       html+=`<div style="padding:12px 20px;font-weight:700;border-bottom:1px solid var(--border)">Příspěvky</div>`;
-      html+=posts.map(postHTML).join('');
+      const enriched=await Promise.all(posts.map(p=>sb.rpc('get_post',{p_id:p.id,viewer_id:ME.id}).then(r=>r.data)));
+      html+=enriched.filter(Boolean).map(postHTML).join('');
     }
     results.innerHTML=html||'<div class="empty">Nic nenalezeno</div>';
   }catch(e){results.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
@@ -557,16 +698,16 @@ function onSearch(q){if(currentView!=='explore'){showView('explore',q);return;}d
 async function renderNotifications(main){
   main.innerHTML=`<div class="main-header"><h2>Oznámení</h2></div><div id="notif-list"><div class="spinner"></div></div>`;
   try{
-    const {notifications}=await api('/notifications');
-    await api('/notifications/read',{method:'POST'});
-    const badge=document.getElementById('notif-badge');if(badge)badge.classList.add('hidden');
+    const {data:notifs}=await sb.from('notifications').select('*,actor:profiles!notifications_actor_id_fkey(username,display_name,avatar)').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(100);
+    await sb.from('notifications').update({read:true}).eq('user_id',ME.id).eq('read',false);
+    unreadNotifs=0;document.getElementById('notif-badge')?.classList.add('hidden');
     const list=document.getElementById('notif-list');
-    if(!notifications.length){list.innerHTML='<div class="empty">Žádná oznámení</div>';return;}
+    if(!notifs||!notifs.length){list.innerHTML='<div class="empty">Žádná oznámení</div>';return;}
     const labels={like:'líbí tvůj příspěvek',comment:'okomentoval tvůj příspěvek',follow:'tě začal sledovat',repost:'repostoval tvůj příspěvek',reply:'odpověděl na tvůj příspěvek'};
-    list.innerHTML=notifications.map(n=>`
-      <div class="notification ${n.read?'':'unread'}" onclick="${n.postId?`openPost(${n.postId})`:`showView('profile','${esc(n.actor_username)}')`}">
-        ${avatarHTML({avatar:n.actor_avatar,display_name:n.actor_display_name,username:n.actor_username})}
-        <div style="flex:1;font-size:15px"><b>${esc(n.actor_display_name||n.actor_username)}</b> ${labels[n.type]||n.type}<div style="color:var(--text2);font-size:13px;margin-top:2px">${timeAgo(n.createdAt)}</div></div>
+    list.innerHTML=notifs.map(n=>`
+      <div class="notification ${n.read?'':'unread'}" onclick="${n.post_id?`openPost(${n.post_id})`:`showView('profile','${esc(n.actor?.username||'')}')`}">
+        ${avatarHTML({avatar:n.actor?.avatar,display_name:n.actor?.display_name,username:n.actor?.username})}
+        <div style="flex:1;font-size:15px"><b>${esc(n.actor?.display_name||n.actor?.username||'?')}</b> ${labels[n.type]||n.type}<div style="color:var(--text2);font-size:13px;margin-top:2px">${timeAgo(n.created_at)}</div></div>
       </div>`).join('');
   }catch(e){document.getElementById('notif-list').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
@@ -575,49 +716,64 @@ async function renderNotifications(main){
 // MESSAGES
 // ============================================================
 async function renderMessages(main,userId){
-  if(userId)return renderChat(main,parseInt(userId));
+  if(userId)return renderChat(main,userId);
   main.innerHTML=`<div class="main-header"><h2>Zprávy</h2></div><div id="convo-list"><div class="spinner"></div></div>`;
   try{
-    const {conversations}=await api('/conversations');
+    const {data:msgs}=await sb.from('messages').select('*').or(`sender_id.eq.${ME.id},receiver_id.eq.${ME.id}`).order('created_at',{ascending:false});
+    const byOther={};
+    (msgs||[]).forEach(m=>{
+      const other=m.sender_id===ME.id?m.receiver_id:m.sender_id;
+      if(!byOther[other])byOther[other]={last:m,unread:0};
+      if(m.receiver_id===ME.id&&!m.read)byOther[other].unread++;
+    });
+    const ids=Object.keys(byOther);
+    if(!ids.length){document.getElementById('convo-list').innerHTML='<div class="empty">Žádné konverzace.</div>';return;}
+    const {data:profiles}=await sb.from('profiles').select('id,username,display_name,avatar').in('id',ids);
     const list=document.getElementById('convo-list');
-    if(!conversations.length){list.innerHTML='<div class="empty">Žádné konverzace. Napiš někomu z jeho profilu.</div>';return;}
-    list.innerHTML=conversations.map(c=>`
-      <div class="convo" onclick="showView('messages',${c.user.id})">
-        ${avatarHTML(c.user)}
-        <div class="convo-info"><div style="font-weight:700">${esc(c.user.display_name||c.user.username)} <span style="color:var(--text2);font-weight:400">@${esc(c.user.username)}</span></div><div class="convo-last">${esc(c.last?.content||'')}</div></div>
-        ${c.unread?`<div class="nav-badge">${c.unread}</div>`:''}
-      </div>`).join('');
-    const b=document.getElementById('msg-badge');if(b)b.classList.add('hidden');
+    list.innerHTML=profiles.map(u=>{
+      const info=byOther[u.id];
+      return `<div class="convo" onclick="showView('messages','${u.id}')">${avatarHTML(u)}<div class="convo-info"><div style="font-weight:700">${esc(u.display_name||u.username)} <span style="color:var(--text2);font-weight:400">@${esc(u.username)}</span></div><div class="convo-last">${esc(info.last.content)}</div></div>${info.unread?`<div class="nav-badge">${info.unread}</div>`:''}</div>`;
+    }).join('');
+    unreadMsgs=0;document.getElementById('msg-badge')?.classList.add('hidden');
   }catch(e){document.getElementById('convo-list').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
 async function renderChat(main,userId){
   currentChatUserId=userId;
   try{
-    const {messages}=await api('/messages/'+userId);
-    // získáme uživatele přes konverzace
-    const {conversations}=await api('/conversations');
-    const found=conversations.find(x=>x.user.id===userId);
-    const user=found?found.user:{id:userId,username:'user',display_name:'Uživatel'};
+    const [{data:user},{data:msgs}]=await Promise.all([
+      sb.from('profiles').select('id,username,display_name,avatar').eq('id',userId).single(),
+      sb.from('messages').select('*').or(`and(sender_id.eq.${ME.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${ME.id})`).order('created_at',{ascending:true})
+    ]);
+    await sb.from('messages').update({read:true}).eq('sender_id',userId).eq('receiver_id',ME.id);
     main.innerHTML=`
       <div class="main-header"><button class="back-btn" onclick="showView('messages')">${I.back}</button><h2>${esc(user.display_name||user.username)} <span style="color:var(--text2);font-weight:400;font-size:14px">@${esc(user.username)}</span></h2></div>
       <div class="chat-view">
-        <div class="chat-messages" id="chat-messages">${messages.length?messages.map(m=>chatMsgHTML(m)).join(''):'<div class="empty">Napiš první zprávu</div>'}</div>
-        <div class="chat-input-row"><input id="chat-input" placeholder="Napiš zprávu..." onkeydown="if(event.key==='Enter')sendMessage(${userId})" /><button class="btn btn-primary" onclick="sendMessage(${userId})">${I.send}</button></div>
+        <div class="chat-messages" id="chat-messages">${(msgs||[]).length?msgs.map(m=>chatMsgHTML(m)).join(''):'<div class="empty">Napiš první zprávu</div>'}</div>
+        <div class="chat-input-row"><input id="chat-input" placeholder="Napiš zprávu..." onkeydown="if(event.key==='Enter')sendMessage('${userId}')" /><button class="btn btn-primary" onclick="sendMessage('${userId}')">${I.send}</button></div>
       </div>`;
     const cm=document.getElementById('chat-messages');cm.scrollTop=cm.scrollHeight;
-  }catch(e){main.innerHTML=`<div class="main-header"><button class="back-btn" onclick="showView('messages')">${I.back}</button><h2>Zprávy</h2></div><div class="empty">${esc(e.message)}</div>`;}
+  }catch(e){main.innerHTML=`<div class="main-header"><h2>Zprávy</h2></div><div class="empty">${esc(e.message)}</div>`;}
 }
-function chatMsgHTML(m){const mine=m.senderId===ME.id;return `<div class="chat-bubble ${mine?'mine':'theirs'}">${esc(m.content)}<div class="chat-time">${timeAgo(m.createdAt)}</div></div>`;}
-function appendChatMessage(m){const c=document.getElementById('chat-messages');if(!c)return;const empty=c.querySelector('.empty');if(empty)empty.remove();c.insertAdjacentHTML('beforeend',chatMsgHTML(m));c.scrollTop=c.scrollHeight;}
-async function sendMessage(userId){const input=document.getElementById('chat-input');const content=input.value.trim();if(!content)return;try{await api('/messages/'+userId,{method:'POST',body:{content}});input.value='';}catch(e){toast(e.message,'error');}}
+function chatMsgHTML(m){const mine=m.sender_id===ME.id;return `<div class="chat-bubble ${mine?'mine':'theirs'}">${esc(m.content)}<div class="chat-time">${timeAgo(m.created_at)}</div></div>`;}
+function appendChatMessage(m){const c=document.getElementById('chat-messages');if(!c)return;const e=c.querySelector('.empty');if(e)e.remove();c.insertAdjacentHTML('beforeend',chatMsgHTML(m));c.scrollTop=c.scrollHeight;}
+async function sendMessage(userId){
+  const input=document.getElementById('chat-input');const content=input.value.trim();if(!content)return;
+  try{await sb.from('messages').insert({sender_id:ME.id,receiver_id:userId,content});input.value='';}
+  catch(e){toast(e.message,'error');}
+}
 
 // ============================================================
 // BOOKMARKS
 // ============================================================
 async function renderBookmarks(main){
   main.innerHTML=`<div class="main-header"><h2>Záložky</h2></div><div id="bookmarks-list"><div class="spinner"></div></div>`;
-  try{const {posts}=await api('/bookmarks');const l=document.getElementById('bookmarks-list');l.innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">Zatím žádné záložky</div>';}
-  catch(e){document.getElementById('bookmarks-list').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+  try{
+    const {data}=await sb.from('bookmarks').select('post_id').eq('user_id',ME.id).order('created_at',{ascending:false});
+    const ids=(data||[]).map(x=>x.post_id);
+    if(!ids.length){document.getElementById('bookmarks-list').innerHTML='<div class="empty">Žádné záložky</div>';return;}
+    const posts=await Promise.all(ids.map(id=>sb.rpc('get_post',{p_id:id,viewer_id:ME.id}).then(r=>r.data)));
+    document.getElementById('bookmarks-list').innerHTML=posts.filter(Boolean).map(postHTML).join('');
+  }catch(e){document.getElementById('bookmarks-list').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
 
 // ============================================================
@@ -625,30 +781,48 @@ async function renderBookmarks(main){
 // ============================================================
 async function renderProfile(main,username){
   try{
-    const {user}=await api('/users/'+encodeURIComponent(username));
+    const {data:user}=await sb.from('profiles').select('*').eq('username',username).single();
+    if(!user)throw new Error('Uživatel neexistuje');
+    const [{count:followers},{count:following},{count:postCount},{data:followingRow}]=await Promise.all([
+      sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',user.id),
+      sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',user.id),
+      sb.from('posts').select('*',{count:'exact',head:true}).eq('user_id',user.id),
+      sb.from('follows').select('*').eq('follower_id',ME.id).eq('following_id',user.id).maybeSingle()
+    ]);
     const isMe=user.id===ME.id;
+    const isFollowing=!!followingRow;
     main.innerHTML=`
-      <div class="main-header"><button class="back-btn" onclick="showView('home')">${I.back}</button><div><h2 style="font-size:18px">${esc(user.display_name||user.username)}</h2><div style="color:var(--text2);font-size:13px">${user.posts_count} příspěvků</div></div></div>
+      <div class="main-header"><button class="back-btn" onclick="showView('home')">${I.back}</button><div><h2 style="font-size:18px">${esc(user.display_name||user.username)}</h2><div style="color:var(--text2);font-size:13px">${postCount} příspěvků</div></div></div>
       <div class="profile-header">
         <div class="profile-banner">${avatarHTML(user,'lg')}</div>
         <div class="profile-info">
           <h2>${esc(user.display_name||user.username)}</h2>
           <div class="handle">@${esc(user.username)}</div>
           ${user.bio?`<div class="profile-bio">${esc(user.bio)}</div>`:''}
-          <div class="profile-stats"><div><b>${user.following}</b> sleduje</div><div><b>${user.followers}</b> sledujících</div></div>
+          <div class="profile-stats"><div><b>${following}</b> sleduje</div><div><b>${followers}</b> sledujících</div></div>
           <div class="profile-meta">Členem od ${fmtDate(user.created_at)}</div>
           <div class="profile-actions">
-            ${isMe?`<button class="btn btn-secondary btn-sm" onclick="showView('settings')">Upravit profil</button>`:`<button class="btn ${user.is_following?'btn-secondary':'btn-primary'} btn-sm" id="follow-btn" onclick="toggleFollow(${user.id})">${user.is_following?'Přestat sledovat':'Sledovat'}</button><button class="btn btn-secondary btn-sm" onclick="showView('messages',${user.id})">Zpráva</button>`}
+            ${isMe?`<button class="btn btn-secondary btn-sm" onclick="showView('settings')">Upravit profil</button>`:`<button class="btn ${isFollowing?'btn-secondary':'btn-primary'} btn-sm" id="follow-btn" onclick="toggleFollow('${user.id}')">${isFollowing?'Přestat sledovat':'Sledovat'}</button><button class="btn btn-secondary btn-sm" onclick="showView('messages','${user.id}')">Zpráva</button>`}
           </div>
         </div>
       </div>
       <div id="profile-posts"><div class="spinner"></div></div>`;
-    const {posts}=await api('/posts?username='+encodeURIComponent(username));
-    document.getElementById('profile-posts').innerHTML=posts.length?posts.map(postHTML).join(''):'<div class="empty">Zatím žádné příspěvky</div>';
+    const {data:posts}=await sb.rpc('get_feed',{viewer_id:ME.id,lim:100,uname:username});
+    document.getElementById('profile-posts').innerHTML=(posts||[]).length?posts.map(postHTML).join(''):'<div class="empty">Zatím žádné příspěvky</div>';
   }catch(e){main.innerHTML=`<div class="main-header"><h2>Profil</h2></div><div class="empty">${esc(e.message)}</div>`;}
 }
 async function toggleFollow(userId){
-  try{const r=await api(`/users/${userId}/follow`,{method:'POST'});const btn=document.getElementById('follow-btn');if(btn){btn.textContent=r.following?'Přestat sledovat':'Sledovat';btn.className='btn '+(r.following?'btn-secondary':'btn-primary')+' btn-sm';}toast(r.following?'Sleduješ':'Přestal jsi sledovat','success');}catch(e){toast(e.message,'error');}
+  try{
+    const {data:ex}=await sb.from('follows').select('*').eq('follower_id',ME.id).eq('following_id',userId).maybeSingle();
+    if(ex)await sb.from('follows').delete().eq('follower_id',ME.id).eq('following_id',userId);
+    else{
+      await sb.from('follows').insert({follower_id:ME.id,following_id:userId});
+      await sb.from('notifications').insert({user_id:userId,actor_id:ME.id,type:'follow'});
+    }
+    toast(ex?'Přestal jsi sledovat':'Sleduješ','success');
+    // refresh
+    showView('profile',(await sb.from('profiles').select('username').eq('id',userId).single()).data.username);
+  }catch(e){toast(e.message,'error');}
 }
 
 // ============================================================
@@ -665,11 +839,10 @@ async function renderSettings(main){
         <button class="btn btn-primary" onclick="saveProfile()">Uložit profil</button>
       </div>
       <div class="card"><h3>Změna hesla</h3>
-        <div class="form-group"><label>Staré heslo</label><input class="input" id="set-old-pass" type="password" /></div>
         <div class="form-group"><label>Nové heslo</label><input class="input" id="set-new-pass" type="password" /></div>
         <button class="btn btn-primary" onclick="changePassword()">Změnit heslo</button>
       </div>
-      <div class="card" style="border-color:var(--danger)"><h3 style="color:var(--danger)">Odhlásit se</h3><p style="color:var(--text2);font-size:14px;margin-bottom:12px">Odhlásíš se z tohoto zařízení.</p><button class="btn btn-danger" onclick="logout()">Odhlásit se</button></div>
+      <div class="card" style="border-color:var(--danger)"><h3 style="color:var(--danger)">Odhlásit se</h3><button class="btn btn-danger" onclick="logout()">Odhlásit se</button></div>
     </div>`;
 }
 async function saveProfile(){
@@ -677,17 +850,19 @@ async function saveProfile(){
     const display_name=document.getElementById('set-name').value.trim();
     const bio=document.getElementById('set-bio').value.trim();
     const avatar=document.getElementById('set-avatar').value.trim();
-    const {user}=await api('/users/me',{method:'PATCH',body:{display_name,bio,avatar}});
-    ME={...ME,...user};updateSidebarUser();toast('Profil uložen','success');
+    const {error}=await sb.from('profiles').update({display_name,bio,avatar:avatar||null}).eq('id',ME.id);
+    if(error)throw error;
+    ME.display_name=display_name;ME.bio=bio;ME.avatar=avatar||null;
+    updateSidebarUser();toast('Uloženo','success');
   }catch(e){toast(e.message,'error');}
 }
 async function changePassword(){
   try{
-    const old_password=document.getElementById('set-old-pass').value;
-    const new_password=document.getElementById('set-new-pass').value;
-    await api('/users/me/password',{method:'POST',body:{old_password,new_password}});
-    toast('Heslo změněno','success');
-    document.getElementById('set-old-pass').value='';document.getElementById('set-new-pass').value='';
+    const np=document.getElementById('set-new-pass').value;
+    if(np.length<6)throw new Error('Heslo min. 6 znaků');
+    const {error}=await sb.auth.updateUser({password:np});
+    if(error)throw error;
+    toast('Heslo změněno','success');document.getElementById('set-new-pass').value='';
   }catch(e){toast(e.message,'error');}
 }
 
@@ -695,6 +870,7 @@ async function changePassword(){
 // ADMIN
 // ============================================================
 async function renderAdmin(main){
+  if(!ME.is_admin){main.innerHTML='<div class="main-header"><h2>Admin</h2></div><div class="empty">Přístup odepřen</div>';return;}
   main.innerHTML=`
     <div class="main-header"><h2>Admin panel</h2></div>
     <div class="admin-tabs">
@@ -711,40 +887,64 @@ async function adminTab(name,tabEl){
   const body=document.getElementById('admin-body');body.innerHTML='<div class="spinner"></div>';
   try{
     if(name==='stats'){
-      const s=await api('/admin/stats');
-      body.innerHTML=`<div class="admin-stats">${Object.entries(s).map(([k,v])=>`<div class="stat-card"><div class="stat-value">${v}</div><div class="stat-label">${k}</div></div>`).join('')}</div>`;
-    }else if(name==='users'){
-      const {users}=await api('/admin/users');
-      body.innerHTML=users.map(u=>`<div class="admin-row"><div class="info"><b>${esc(u.display_name||u.username)}</b> <span style="color:var(--text2)">@${esc(u.username)} · ${esc(u.email)}</span>${u.is_admin?' <span style="color:var(--accent)">· ADMIN</span>':''}${u.is_blocked?' <span style="color:var(--danger)">· BLOKOVÁN</span>':''}</div><div class="actions"><button class="btn btn-secondary btn-sm" onclick="adminBlock(${u.id})">${u.is_blocked?'Odblokovat':'Blokovat'}</button><button class="btn btn-secondary btn-sm" onclick="adminToggleAdmin(${u.id})">${u.is_admin?'Odebrat admina':'Přidat admina'}</button><button class="btn btn-danger btn-sm" onclick="adminDeleteUser(${u.id})">Smazat</button></div></div>`).join('');
-    }else if(name==='posts'){
-      const {posts}=await api('/admin/posts');
-      body.innerHTML=posts.map(p=>`<div class="admin-row"><div class="info"><div style="font-size:14px"><b>@${esc(p.username)}</b>: ${esc((p.content||'[bez textu]').slice(0,120))}</div><div style="color:var(--text2);font-size:12px">${timeAgo(p.created_at)}</div></div><button class="btn btn-danger btn-sm" onclick="adminDeletePost(${p.id})">Smazat</button></div>`).join('')||'<div class="empty">Žádné příspěvky</div>';
-    }else if(name==='reports'){
-      const {reports}=await api('/admin/reports');
-      body.innerHTML=reports.map(r=>`<div class="admin-row"><div class="info"><div><b>@${esc(r.reporter)}</b> nahlásil příspěvek #${r.postId}: <i>${esc(r.reason||'bez důvodu')}</i></div><div style="color:var(--text2);font-size:13px;margin-top:2px">Obsah: ${esc((r.post_content||'[smazáno]').slice(0,80))}</div><div style="color:var(--text2);font-size:12px">${timeAgo(r.createdAt)} · ${r.status}</div></div>${r.status==='pending'?`<button class="btn btn-primary btn-sm" onclick="adminResolveReport(${r.id})">Vyřešit</button>`:''}</div>`).join('')||'<div class="empty">Žádná nahlášení</div>';
+      const [{count:users},{count:posts},{count:comments},{count:messages},{count:reports}]=await Promise.all([
+        sb.from('profiles').select('*',{count:'exact',head:true}),
+        sb.from('posts').select('*',{count:'exact',head:true}),
+        sb.from('comments').select('*',{count:'exact',head:true}),
+        sb.from('messages').select('*',{count:'exact',head:true}),
+        sb.from('reports').select('*',{count:'exact',head:true}).eq('status','pending')
+      ]);
+      body.innerHTML=`<div class="admin-stats">
+        <div class="stat-card"><div class="stat-value">${users}</div><div class="stat-label">Uživatelů</div></div>
+        <div class="stat-card"><div class="stat-value">${posts}</div><div class="stat-label">Příspěvků</div></div>
+        <div class="stat-card"><div class="stat-value">${comments}</div><div class="stat-label">Komentářů</div></div>
+        <div class="stat-card"><div class="stat-value">${messages}</div><div class="stat-label">Zpráv</div></div>
+        <div class="stat-card"><div class="stat-value">${reports}</div><div class="stat-label">Nahlášení</div></div>
+      </div>`;
+    } else if(name==='users'){
+      const {data:users}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+      body.innerHTML=(users||[]).map(u=>`<div class="admin-row"><div class="info"><b>${esc(u.display_name||u.username)}</b> <span style="color:var(--text2)">@${esc(u.username)} · ${esc(u.email)}</span>${u.is_admin?' <span style="color:var(--accent)">· ADMIN</span>':''}${u.is_blocked?' <span style="color:var(--danger)">· BLOKOVÁN</span>':''}</div><div class="actions"><button class="btn btn-secondary btn-sm" onclick="adminBlock('${u.id}')">${u.is_blocked?'Odblokovat':'Blokovat'}</button><button class="btn btn-secondary btn-sm" onclick="adminToggleAdmin('${u.id}')">${u.is_admin?'Odebrat admina':'Přidat admina'}</button></div></div>`).join('');
+    } else if(name==='posts'){
+      const {data:posts}=await sb.from('posts').select('id,content,created_at,profiles(username)').neq('type','repost').order('created_at',{ascending:false}).limit(200);
+      body.innerHTML=(posts||[]).map(p=>`<div class="admin-row"><div class="info"><div style="font-size:14px"><b>@${esc(p.profiles?.username||'?')}</b>: ${esc((p.content||'[bez textu]').slice(0,120))}</div><div style="color:var(--text2);font-size:12px">${timeAgo(p.created_at)}</div></div><button class="btn btn-danger btn-sm" onclick="adminDeletePost(${p.id})">Smazat</button></div>`).join('')||'<div class="empty">Žádné příspěvky</div>';
+    } else if(name==='reports'){
+      const {data:reports}=await sb.from('reports').select('*,reporter:profiles!reports_reporter_id_fkey(username)').order('created_at',{ascending:false});
+      body.innerHTML=(reports||[]).map(r=>`<div class="admin-row"><div class="info"><div><b>@${esc(r.reporter?.username||'?')}</b> nahlásil příspěvek #${r.post_id}: <i>${esc(r.reason||'bez důvodu')}</i></div><div style="color:var(--text2);font-size:12px">${timeAgo(r.created_at)} · ${r.status}</div></div>${r.status==='pending'?`<button class="btn btn-primary btn-sm" onclick="adminResolveReport(${r.id})">Vyřešit</button>`:''}</div>`).join('')||'<div class="empty">Žádná nahlášení</div>';
     }
   }catch(e){body.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
-async function adminBlock(id){try{await api('/admin/users/'+id+'/block',{method:'POST'});adminTab('users');toast('Hotovo','success');}catch(e){toast(e.message,'error');}}
-async function adminToggleAdmin(id){try{await api('/admin/users/'+id+'/admin',{method:'POST'});adminTab('users');toast('Hotovo','success');}catch(e){toast(e.message,'error');}}
-async function adminDeleteUser(id){if(!confirm('Smazat uživatele?'))return;try{await api('/admin/users/'+id,{method:'DELETE'});adminTab('users');toast('Smazáno','success');}catch(e){toast(e.message,'error');}}
-async function adminDeletePost(id){if(!confirm('Smazat příspěvek?'))return;try{await api('/admin/posts/'+id,{method:'DELETE'});adminTab('posts');toast('Smazáno','success');}catch(e){toast(e.message,'error');}}
-async function adminResolveReport(id){try{await api('/admin/reports/'+id+'/resolve',{method:'POST'});adminTab('reports');toast('Vyřešeno','success');}catch(e){toast(e.message,'error');}}
+async function adminBlock(id){const {data:u}=await sb.from('profiles').select('is_blocked').eq('id',id).single();await sb.from('profiles').update({is_blocked:!u.is_blocked}).eq('id',id);adminTab('users');toast('Hotovo','success');}
+async function adminToggleAdmin(id){const {data:u}=await sb.from('profiles').select('is_admin').eq('id',id).single();await sb.from('profiles').update({is_admin:!u.is_admin}).eq('id',id);adminTab('users');toast('Hotovo','success');}
+async function adminDeletePost(id){if(!confirm('Smazat příspěvek?'))return;await sb.from('posts').delete().eq('id',id);adminTab('posts');toast('Smazáno','success');}
+async function adminResolveReport(id){await sb.from('reports').update({status:'resolved'}).eq('id',id);adminTab('reports');toast('Vyřešeno','success');}
 
 // ============================================================
 // RIGHT SIDEBAR
 // ============================================================
 async function loadRightSidebar(){
   try{
-    const [{trends},{users}]=await Promise.all([api('/trends'),api('/users/suggestions')]);
-    document.getElementById('trends-list').innerHTML=trends.length?trends.map(tr=>`<div class="trend-item" onclick="searchHashtag('${esc(tr.tag)}')"><div class="trend-tag">${esc(tr.tag)}</div><div class="trend-count">${tr.count} příspěvků</div></div>`).join(''):'<div style="padding:8px;color:var(--text2);font-size:14px">Zatím žádné trendy</div>';
-    document.getElementById('suggest-list').innerHTML=users.length?users.map(u=>`<div class="suggest-item">${avatarHTML(u,'sm')}<div class="suggest-info" onclick="showView('profile','${esc(u.username)}')" style="cursor:pointer"><div class="suggest-name">${esc(u.display_name||u.username)}</div><div class="suggest-handle">@${esc(u.username)}</div></div><button class="btn btn-secondary btn-sm" onclick="toggleFollow(${u.id})">Sledovat</button></div>`).join(''):'<div style="padding:8px;color:var(--text2);font-size:14px">Žádná doporučení</div>';
+    // trends
+    const {data:posts}=await sb.from('posts').select('content').gte('created_at',new Date(Date.now()-7*24*3600*1000).toISOString());
+    const counts={};
+    (posts||[]).forEach(p=>{(p.content||'').match(/#[\p{L}\p{N}_]+/gu)?.forEach(t=>{const k=t.toLowerCase();counts[k]=(counts[k]||0)+1;});});
+    const trends=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    document.getElementById('trends-list').innerHTML=trends.length?trends.map(([tag,count])=>`<div class="trend-item" onclick="searchHashtag('${esc(tag)}')"><div class="trend-tag">${esc(tag)}</div><div class="trend-count">${count} příspěvků</div></div>`).join(''):'<div style="padding:8px;color:var(--text2);font-size:14px">Žádné trendy</div>';
+
+    // suggestions
+    const {data:following}=await sb.from('follows').select('following_id').eq('follower_id',ME.id);
+    const excluded=[ME.id,...(following||[]).map(f=>f.following_id)];
+    const {data:users}=await sb.from('profiles').select('id,username,display_name,avatar').not('id','in',`(${excluded.join(',')})`).limit(5);
+    document.getElementById('suggest-list').innerHTML=(users||[]).length?users.map(u=>`<div class="suggest-item">${avatarHTML(u,'sm')}<div class="suggest-info" onclick="showView('profile','${esc(u.username)}')" style="cursor:pointer"><div class="suggest-name">${esc(u.display_name||u.username)}</div><div class="suggest-handle">@${esc(u.username)}</div></div><button class="btn btn-secondary btn-sm" onclick="toggleFollow('${u.id}')">Sledovat</button></div>`).join(''):'<div style="padding:8px;color:var(--text2);font-size:14px">Žádná doporučení</div>';
   }catch(e){console.warn(e);}
 }
 
 window.openComposer=()=>{showView('home');setTimeout(()=>document.getElementById('composer-text')?.focus(),100);};
 
-initApp();
+// ============================================================
+// BOOT
+// ============================================================
+sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload();}});
+loadApp();
 </script>
 </body>
 </html>
